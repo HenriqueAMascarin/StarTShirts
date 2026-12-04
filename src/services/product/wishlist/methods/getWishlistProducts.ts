@@ -1,15 +1,11 @@
-import { keysLocalStorage } from '@src/utils/localStorage';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { TypeProductArray } from '@src/services/product/dataProducts/types/genericTypes';
+import { returnLoggedUserDomain } from '@src/services/user/domain/methods/returnLoggedUserDomain';
 
 type getWishlistProductsType = { uniqueId?: string };
 
 export const getWishlistProducts = async ({ uniqueId }: getWishlistProductsType) => {
-  const wishlistProductsResponse = await AsyncStorage.getItem(keysLocalStorage.wishlistProducts);
+  const loggedUserDomainResponse = await returnLoggedUserDomain();
 
-  let wishlistProductsData: TypeProductArray = wishlistProductsResponse
-    ? JSON.parse(wishlistProductsResponse)
-    : [];
+  let wishlistProductsData = loggedUserDomainResponse?.wishlistData ?? [];
 
   if (uniqueId) {
     wishlistProductsData = wishlistProductsData?.filter((product) => product?.uniqueId == uniqueId);

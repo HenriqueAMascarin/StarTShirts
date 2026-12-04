@@ -11,12 +11,12 @@ import InputPassword from '@src/components/inputs/Password/InputPassword';
 import LineObject from '@src/components/objects/line/LineObject';
 import Checkbox from '@src/components/checkbox/Checkbox';
 import StarIconTopIndex from '@src/modules/FirstSteps/components/StarIconTop/StarIconTopIndex';
-import { postLoginUser } from '@src/services/user/login/methods/postLoginUser';
 import { useNavigation } from '@react-navigation/native';
 import { useState } from 'react';
 import BottomContainer from '@src/components/containers/BottomContainer';
 import BorderButton from '@src/components/buttons/border/BorderButton';
 import DefaultButton from '@src/components/buttons/default/DefaultButton';
+import { loginAndNavigateToHome } from '@src/modules/FirstSteps/utils/loginAndNavigateToHome';
 
 export default function LoginIndex() {
   const {
@@ -32,14 +32,10 @@ export default function LoginIndex() {
   async function onLoginSubmit(formValues: typeLoginSchema) {
     const payload = { ...formValues, rememberMe: checkboxState };
 
-    const response = await postLoginUser(payload);
-
-    if (response.messageSuccess) {
-      navigation.reset({
-        index: 0,
-        routes: [{ name: 'home' }],
-      });
-    }
+    await loginAndNavigateToHome({
+      userData: { ...payload },
+      navigationReset: navigation.reset,
+    });
   }
 
   function changeBtnMethod() {

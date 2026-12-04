@@ -34,5 +34,3 @@ export type ProductObjectType = {
   productWithUniqueIds: TypeProductUniqueIds;
   sizes: TypeProductSizes;
 };
-
-export type TypeProductArray = ProductObjectType[];

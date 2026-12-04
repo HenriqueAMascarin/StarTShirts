@@ -1,11 +1,10 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { userObjectType } from '@src/services/user/types/genericTypes';
 import { genericStatus } from '@src/services/genericTypes';
-
 import { getUsers } from '@src/services/user/methods/getUsers';
 import { keysLocalStorage } from '@src/utils/localStorage';
 import { apiManagement } from '@src/services/apiManagement';
-import { setLoginData } from '@src/services/user/login/methods/postLoginUser';
+import { createUserDomain } from '@src/services/user/domain/methods/createUserDomain';
 
 export const postUser = async (userData: userObjectType) => {
   const userResponseAll = await getUsers({});
@@ -25,16 +24,11 @@ export const postUser = async (userData: userObjectType) => {
 
     await AsyncStorage.setItem(keysLocalStorage.usersKey, jsonValue);
 
+    // DOMAIN TASK
+    await createUserDomain(newUserData.id);
+    //
+
     status.messageSuccess = 'User has been created!';
-
-    // LOGIN TASK
-    const payloadLogin = {
-      ...newUserData,
-      rememberMe: true,
-    };
-
-    await setLoginData(payloadLogin);
-    // LOGIN TASK
 
     data = newUserData;
   }

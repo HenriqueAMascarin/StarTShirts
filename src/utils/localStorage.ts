@@ -1,8 +1,6 @@
 export const keysLocalStorage = {
-  usersKey: 'local/users',
-  loggedUserKey: 'local/loggedUser',
-  resetRequestsKey: 'local/resetRequests',
-  productsKey: 'local/products',
-  wishlistProducts: 'local/wishlistProducts',
-  cartProducts: 'local/cartProducts',
+  usersKey: 'general/users',
+  loggedUserKey: 'general/loggedUser',
+  resetRequestsKey: 'general/resetRequests',
+  versionAppKey: 'versionApp'
 };

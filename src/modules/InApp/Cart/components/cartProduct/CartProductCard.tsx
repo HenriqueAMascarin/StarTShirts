@@ -3,7 +3,7 @@ import { Image, View, TouchableHighlight } from 'react-native';
 import React from 'react';
 import { stylesCartProductCard } from '@src/modules/InApp/Cart/components/cartProduct/styles/stylesCartProductCard.ts';
 import { putCartProduct } from '@src/services/product/cart/methods/putCartProduct';
-import { cartProductObjectType } from '@src/services/product/cart/types/genericTypes';
+import { CartProductObjectInterface } from '@src/services/product/cart/types/genericTypes';
 import {
   QuantityChanger,
   TypeQuantityChanger,
@@ -13,7 +13,7 @@ import { useNavigation } from '@react-navigation/native';
 import { firstLetterToUppercase } from '@src/utils/firstLetterToUppercase';
 import { formatCurrency } from '@src/utils/formatCurrency';
 
-interface CartProductCardType extends cartProductObjectType {
+interface CartProductCardType extends CartProductObjectInterface {
   getCartProductsAndSetToState: Function;
   index: number;
 }

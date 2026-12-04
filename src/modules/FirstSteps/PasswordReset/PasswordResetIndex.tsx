@@ -18,9 +18,9 @@ import { getResetRequests } from '@src/services/user/passwordReset/methods/getRe
 import { resetRequestsDataType } from '@src/services/user/passwordReset/types/genericTypes';
 import { putUser } from '@src/services/user/methods/putUser';
 import { useNavigation } from '@react-navigation/native';
-import { setLoginData } from '@src/services/user/login/methods/postLoginUser';
 import BottomContainer from '@src/components/containers/BottomContainer';
 import DefaultButton from '@src/components/buttons/default/DefaultButton';
+import { loginAndNavigateToHome } from '@src/modules/FirstSteps/utils/loginAndNavigateToHome';
 
 export type PropsPasswordResetIndex = NativeStackScreenProps<RootStackParamList, 'password-reset'>;
 
@@ -56,18 +56,12 @@ export default function PasswordResetIndex({ route }: PropsPasswordResetIndex) {
 
       const responseEditUser = await putUser(payload);
 
-      const dataEditUser = responseEditUser.data;
+      const dataEditUser = responseEditUser?.data;
 
-      if (
-        responseEditUser.messageSuccess &&
-        dataEditUser &&
-        typeof dataEditUser.id !== 'undefined'
-      ) {
-        await setLoginData({ ...dataEditUser });
-
-        navigation.reset({
-          index: 0,
-          routes: [{ name: 'home' }],
+      if (responseEditUser?.messageSuccess && dataEditUser != null) {
+        await loginAndNavigateToHome({
+          userData: { email: dataEditUser?.email, password: dataEditUser?.password },
+          navigationReset: navigation.reset,
         });
       }
     }

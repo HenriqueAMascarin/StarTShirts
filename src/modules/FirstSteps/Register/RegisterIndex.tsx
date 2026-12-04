@@ -18,8 +18,11 @@ import StarIconTopIndex from '@src/modules/FirstSteps/components/StarIconTop/Sta
 import BottomContainer from '@src/components/containers/BottomContainer';
 import BorderButton from '@src/components/buttons/border/BorderButton';
 import DefaultButton from '@src/components/buttons/default/DefaultButton';
+import { loginAndNavigateToHome } from '@src/modules/FirstSteps/utils/loginAndNavigateToHome';
 
 export default function RegisterIndex() {
+  const navigation = useNavigation();
+
   const {
     control: registerControl,
     handleSubmit: registerHandleSubmit,
@@ -29,8 +32,6 @@ export default function RegisterIndex() {
     mode: 'onSubmit',
     defaultValues: {},
   });
-
-  const navigation = useNavigation();
 
   async function onRegisterSubmit(formValues: typeRegisterSchema) {
     const payload = { ...formValues };
@@ -42,10 +43,10 @@ export default function RegisterIndex() {
       password: payload.password,
     });
 
-    if (userResponse.messageSuccess) {
-      navigation.reset({
-        index: 0,
-        routes: [{ name: 'home' }],
+    if (userResponse?.messageSuccess && userResponse?.data != null) {
+      await loginAndNavigateToHome({
+        userData: { email: userResponse?.data?.email, password: userResponse?.data?.password },
+        navigationReset: navigation.reset,
       });
     }
   }
