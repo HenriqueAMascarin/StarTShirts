@@ -48,6 +48,8 @@ const MyTabs = createBottomTabNavigator<RootStackParamList>();
 
 export type TypePropsRoutesNavigate = BottomTabNavigationProp<RootStackParamList>['navigate'];
 
+export type NavigationResetType = BottomTabNavigationProp<RootStackParamList>['reset'];
+
 type AppRoutesType = { initialRouteName: keyof RootStackParamList };
 
 export default function AppRoutes({ initialRouteName }: AppRoutesType) {

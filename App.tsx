@@ -6,31 +6,9 @@ import AppRoutes, { RootStackParamList } from '@src/routes/AppRoutes';
 import { GeneratorAlert } from '@src/components/alert/GeneratorAlert';
 import { getLoggedUser } from '@src/services/user/login/methods/getLoggedUser';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { keysLocalStorage } from '@src/utils/localStorage';
-import { getVersion } from 'react-native-device-info';
+import { clearAllDataAfterImportantUpdate } from '@src/utils/clearAllDataAfterImportantUpdate';
 
 const { SplashScreenModule } = NativeModules;
-
-async function clearAllDataAfterImportantUpdate() {
-  const localStorageKeyVersion = 'versionApp';
-
-  const localStorageKeysValues = Object.values(keysLocalStorage);
-
-  const currentAppVersion = getVersion();
-
-  let versionAppLocalStorage = await AsyncStorage.getItem(localStorageKeyVersion);
-
-  versionAppLocalStorage = versionAppLocalStorage ? JSON.parse(versionAppLocalStorage) : null;
-
-  if (versionAppLocalStorage != currentAppVersion) {
-    for (let keyValue of localStorageKeysValues) {
-      await AsyncStorage.removeItem(keyValue);
-    }
-  }
-
-  await AsyncStorage.setItem(localStorageKeyVersion, currentAppVersion);
-}
 
 async function getBootData() {
   const loggedUserData = await getLoggedUser();

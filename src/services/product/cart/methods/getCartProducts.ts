@@ -1,13 +1,9 @@
-import { keysLocalStorage } from '@src/utils/localStorage';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { cartProductsType } from '@src/services/product/cart/types/genericTypes';
+import { returnLoggedUserDomain } from '@src/services/user/domain/methods/returnLoggedUserDomain';
 
 export const getCartProducts = async () => {
-  const cartProductsResponse = await AsyncStorage.getItem(keysLocalStorage.cartProducts);
+  const loggedUserDomainResponse = await returnLoggedUserDomain();
 
-  let cartProductsData: cartProductsType = cartProductsResponse
-    ? JSON.parse(cartProductsResponse)
-    : [];
+  const cartProductsData = loggedUserDomainResponse?.cartData ?? [];
 
   return cartProductsData;
 };

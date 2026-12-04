@@ -1,55 +1,74 @@
 import { genericStatus } from '@src/services/genericTypes';
 import { getProducts } from '@src/services/product/dataProducts/methods/getProducts';
-import { getWishlistProducts } from '@src/services/product/wishlist/methods/getWishlistProducts';
-import { keysLocalStorage } from '@src/utils/localStorage';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { apiManagement } from '@src/services/apiManagement';
-import { ProductObjectType } from '@src/services/product/dataProducts/types/genericTypes';
+import { ResponseDomainDataInterface } from '@src/utils/domainLocalStorage';
+import { returnLoggedUserDomain } from '@src/services/user/domain/methods/returnLoggedUserDomain';
 
 type putWishlistProductType = { uniqueId: string; removeFromWishlist?: boolean };
 
-// Using id to be something like a real API
-export const putWishlistProduct = async ({ uniqueId, removeFromWishlist = false }: putWishlistProductType) => {
-  const productByIdData = await getProducts({ uniqueId });
-
-  const productWishlist = productByIdData?.[0];
-
-  const wishlistProducts = await getWishlistProducts({});
+export const putWishlistProduct = async ({
+  uniqueId,
+  removeFromWishlist = false,
+}: putWishlistProductType) => {
+  const loggedUserDomainResponse = await returnLoggedUserDomain();
 
   let status: genericStatus = { messageSuccess: null, methodApiName: putWishlistProduct.name };
 
-  let data: ProductObjectType | null = null;
+  let data: ResponseDomainDataInterface['wishlistData'] = [];
 
-  if (productWishlist != null && !removeFromWishlist) {
-    const newWishlistProductData: ProductObjectType = {
-      ...productWishlist,
-    };
+  if (loggedUserDomainResponse != null) {
+    const productByIdData = await getProducts({ uniqueId });
 
-    const arrayToConvertJson = wishlistProducts
-      ? [...wishlistProducts, newWishlistProductData]
-      : [newWishlistProductData];
+    const productWishlist = productByIdData?.[0];
 
-    const jsonValue = JSON.stringify(arrayToConvertJson);
+    const wishlistProducts = loggedUserDomainResponse?.wishlistData;
 
-    await AsyncStorage.setItem(keysLocalStorage.wishlistProducts, jsonValue);
+    if (productWishlist != null) {
+      if (!removeFromWishlist) {
+        const newWishlistProductData: (typeof wishlistProducts)[number] = {
+          ...productWishlist,
+          domainUserId: loggedUserDomainResponse?.userId,
+        };
 
-    status.messageSuccess = 'Product has added to wishlist!';
-  } else if (productWishlist != null && removeFromWishlist) {
-    const arrayWithoutProduct = wishlistProducts?.filter((item) => item?.uniqueId != productWishlist?.uniqueId);
+        const newArrayWishlistProducts = [...wishlistProducts, newWishlistProductData];
 
-    const arrayToConvertJson = [...arrayWithoutProduct];
+        data = newArrayWishlistProducts;
 
-    const jsonValue = JSON.stringify(arrayToConvertJson);
+        status.messageSuccess = 'Product has added to wishlist!';
+      } else if (removeFromWishlist) {
+        const arrayWithoutProduct = wishlistProducts?.filter(
+          (item) => item?.uniqueId != productWishlist?.uniqueId,
+        );
 
-    await AsyncStorage.setItem(keysLocalStorage.wishlistProducts, jsonValue);
+        data = arrayWithoutProduct;
 
-    status.messageSuccess = 'Product has removed from wishlist!';
-  } else if (productWishlist == null) {
-    if (removeFromWishlist) {
-      status.errors = { product: 'Failed to remove the product from wishlist' };
+        status.messageSuccess = 'Product has removed from wishlist!';
+      }
+
+      try {
+        const arrayToConvertJson: typeof loggedUserDomainResponse = {
+          ...loggedUserDomainResponse,
+          wishlistData: data,
+        };
+
+        const jsonValue = JSON.stringify(arrayToConvertJson);
+
+        await AsyncStorage.setItem(loggedUserDomainResponse?.domainUserLocalStorageKey, jsonValue);
+      } catch (error) {
+        status.messageSuccess = null;
+
+        status.errors = { wishlist: 'Could not manage the wishlist' };
+      }
     } else {
-      status.errors = { product: 'Could not add the product to wishlist' };
+      if (removeFromWishlist) {
+        status.errors = { wishlist: 'Failed to remove the product from wishlist' };
+      } else {
+        status.errors = { wishlist: 'Could not add the product to wishlist' };
+      }
     }
+  } else {
+    status.errors = { wishlist: 'Could not manage the wishlist' };
   }
 
   await apiManagement(status);
