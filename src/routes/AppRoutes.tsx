@@ -1,6 +1,4 @@
-import {
-  NavigationContainer,
-} from '@react-navigation/native';
+import { NavigationContainer } from '@react-navigation/native';
 import { appColors } from '@src/utils/appColors';
 import RegisterIndex from '@src/modules/FirstSteps/Register/RegisterIndex';
 import LoginIndex from '@src/modules/FirstSteps/Login/LoginIndex';
@@ -18,6 +16,7 @@ import CartIndex from '@src/modules/InApp/Cart/pages/CartIndex';
 import { BottomTabNavigationProp, createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import NavigationTabBar from '@src/modules/InApp/components/navigation/tabBar/NavigationTabBar';
 import MoreIndex from '@src/modules/InApp/More/pages/MoreIndex';
+import PurchasesIndex from '@src/modules/InApp/Purchases/pages/PurchasesIndex';
 
 export type TypeSimpleRoutesList = {
   register: undefined;
@@ -92,7 +91,7 @@ export default function AppRoutes({ initialRouteName }: AppRoutesType) {
 
           <MyTabs.Screen name="home/cart" component={CartIndex} />
 
-          <MyTabs.Screen name="home/purchases" component={HomeIndex} />
+          <MyTabs.Screen name="home/purchases" component={PurchasesIndex} />
 
           <MyTabs.Screen name="home/account" component={AccountIndex} />
 

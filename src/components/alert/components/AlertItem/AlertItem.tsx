@@ -4,6 +4,7 @@ import { Animated } from 'react-native';
 import { stylesAlertItem } from '@src/components/alert/components/AlertItem/stylesAlertItem';
 import ErrorIcon from '@src/assets/svgs/error_icon.svg';
 import SuccessIcon from '@src/assets/svgs/success_icon.svg';
+import { appColors } from '@src/utils/appColors';
 
 type typeStatus = 'success' | 'error';
 
@@ -21,13 +22,7 @@ type typeStatusObjects = {
   status: typeStatus;
 }[];
 
-export function AlertItem({
-  type,
-  message,
-  onHideFn,
-  duration = 5000,
-  methodApiName,
-}: typeAlerts) {
+export function AlertItem({ type, message, onHideFn, duration = 5000, methodApiName }: typeAlerts) {
   const opacityValue = useRef(new Animated.Value(0)).current;
 
   const translateYAnimated = opacityValue.interpolate({
@@ -38,9 +33,13 @@ export function AlertItem({
 
   const alertProperties = useMemo(() => {
     const statusObjects: typeStatusObjects = [
-      { Icon: <ErrorIcon />, containerClass: stylesAlertItem.errorContainer, status: 'error' },
       {
-        Icon: <SuccessIcon />,
+        Icon: <ErrorIcon color={appColors.white} />,
+        containerClass: stylesAlertItem.errorContainer,
+        status: 'error',
+      },
+      {
+        Icon: <SuccessIcon color={appColors.white} />,
         containerClass: stylesAlertItem.successContainer,
         status: 'success',
       },

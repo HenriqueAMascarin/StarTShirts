@@ -2,7 +2,7 @@ import { genericStatus } from '@src/services/genericTypes';
 import { getProducts } from '@src/services/product/dataProducts/methods/getProducts';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { apiManagement } from '@src/services/apiManagement';
-import { ResponseDomainDataInterface } from '@src/utils/domainLocalStorage';
+import { ResponseDomainDataInterface } from '@src/services/user/domain/utils/domainLocalStorage';
 import { returnLoggedUserDomain } from '@src/services/user/domain/methods/returnLoggedUserDomain';
 
 type putWishlistProductType = { uniqueId: string; removeFromWishlist?: boolean };

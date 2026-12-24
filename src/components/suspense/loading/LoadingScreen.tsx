@@ -3,6 +3,7 @@ import React from 'react';
 import LoadingSVG from '@src/assets/svgs/loading.svg';
 import TextTitleH2 from '@src/components/texts/h2/TextTitleH2';
 import { stylesLoadingScreen } from '@src/components/suspense/loading/styles/stylesLoadingScreen';
+import { appColors } from '@src/utils/appColors';
 
 export default function LoadingScreen() {
   const rotationOfLoadingSVGAnimatedValue = new Animated.Value(0);
@@ -23,7 +24,7 @@ export default function LoadingScreen() {
   return (
     <View style={stylesLoadingScreen.container} testID='loadingScreenTestId'>
       <Animated.View style={{ transform: [{ rotate: rotationAnimatedValue }] }}>
-        <LoadingSVG width={150} height={149} />
+        <LoadingSVG width={150} height={149} color={appColors.hardBlue}/>
       </Animated.View>
 
       <TextTitleH2 style={stylesLoadingScreen.text}>Loading...</TextTitleH2>

@@ -4,7 +4,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { apiManagement } from '@src/services/apiManagement';
 import { ProductObjectType } from '@src/services/product/dataProducts/types/genericTypes';
 import { returnLoggedUserDomain } from '@src/services/user/domain/methods/returnLoggedUserDomain';
-import { ResponseDomainDataInterface } from '@src/utils/domainLocalStorage';
+import { ResponseDomainDataInterface } from '@src/services/user/domain/utils/domainLocalStorage';
 
 type putCartProductType = { uniqueId: ProductObjectType['uniqueId']; removeFromCart?: boolean };
 
@@ -28,7 +28,6 @@ function returnTotal({
   return total;
 }
 
-// Using id to be something like a real API
 export const putCartProduct = async ({ uniqueId, removeFromCart = false }: putCartProductType) => {
   const loggedUserDomainResponse = await returnLoggedUserDomain();
 

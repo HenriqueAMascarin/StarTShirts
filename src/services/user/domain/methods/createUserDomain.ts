@@ -1,5 +1,8 @@
 import { userResponseObjectType } from '@src/services/user/types/genericTypes';
-import { domainKey, ResponseDomainDataInterface } from '@src/utils/domainLocalStorage';
+import {
+  domainKey,
+  ResponseDomainDataInterface,
+} from '@src/services/user/domain/utils/domainLocalStorage';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export async function createUserDomain(userId: userResponseObjectType['id']) {
@@ -10,6 +13,7 @@ export async function createUserDomain(userId: userResponseObjectType['id']) {
     wishlistData: [],
     cartData: { total: 0, cartWithProducts: [] },
     domainUserLocalStorageKey: newDomainKey,
+    purchasesData: [],
   };
 
   const initialDataJson = JSON.stringify(initialData);
