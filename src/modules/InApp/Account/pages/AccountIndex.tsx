@@ -144,7 +144,7 @@ function AccountContent(accountData: UserLoggedType) {
 
             <LineObject customPaddingVertical={10} />
 
-            <View style={stylesAccountIndex.containerSecurity}>
+            <View>
               <TextTitleH3 style={stylesAccountIndex.titleSection}>Security</TextTitleH3>
 
               <View style={stylesAccountIndex.containersInfo}>

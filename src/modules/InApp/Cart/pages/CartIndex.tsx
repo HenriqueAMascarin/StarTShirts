@@ -51,9 +51,6 @@ function ProductsCartContent() {
 
     const arrayUniqueIds = cartProducts?.cartWithProducts.map((product) => product.uniqueId);
 
-    arrumar o tamanho fixo para baixo dos modais
-    testar o modal de erro
-
     // To do a little delay - like a real API
     setTimeout(async () => {
       const responsePurchases = await putPurchases({ arrayUniqueIds });

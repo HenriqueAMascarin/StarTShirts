@@ -21,7 +21,6 @@ export const stylesWishlistProductCard = StyleSheet.create({
   imageContainer: {
     backgroundColor: appColors.black,
     minWidth: '100%',
-
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',

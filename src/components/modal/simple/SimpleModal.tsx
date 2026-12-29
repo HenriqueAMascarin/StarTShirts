@@ -43,16 +43,18 @@ function ContentSimpleModal({
   }, [visibleStates.visible]);
 
   function closeSimpleModal() {
-    Animated.sequence([
-      Animated.timing(animatedOpacity.current, {
-        toValue: 0,
-        delay: 0,
-        duration: 250,
-        useNativeDriver: true,
-      }),
-    ]).start(() => {
-      visibleStates.changeVisibleState(!visibleStates.visible);
-    });
+    if (hasCloseIcon) {
+      Animated.sequence([
+        Animated.timing(animatedOpacity.current, {
+          toValue: 0,
+          delay: 0,
+          duration: 250,
+          useNativeDriver: true,
+        }),
+      ]).start(() => {
+        visibleStates.changeVisibleState(!visibleStates.visible);
+      });
+    }
   }
 
   return (

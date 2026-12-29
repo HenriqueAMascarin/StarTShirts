@@ -6,6 +6,7 @@ import { returnLoggedUserDomain } from '@src/services/user/domain/methods/return
 import { ResponseDomainDataInterface } from '@src/services/user/domain/utils/domainLocalStorage';
 import { getCartProducts } from '@src/services/product/cart/methods/getCartProducts';
 import { deleteCartProducts } from '@src/services/product/cart/methods/deleteCartProducts';
+import { PurchaseInterface } from '../types/genericTypes';
 
 type putCartProductType = {
   arrayUniqueIds: ProductObjectType['uniqueId'][];
@@ -26,11 +27,14 @@ export const putPurchases = async ({ arrayUniqueIds }: putCartProductType) => {
     if (productsDataById.cartWithProducts.length >= arrayUniqueIds.length) {
       try {
         const newPurchaseProducts = productsDataById.cartWithProducts.map((product, index) => {
-          return {
+          const newData: PurchaseInterface = {
             ...product,
             purchaseId: (currentPurchaseProducts.length + index + 1).toString(),
-            purchaseDate: new Date(),
+            purchaseDate: new Date().toString(),
+            status: '4',
           };
+
+          return newData;
         });
 
         data = [...currentPurchaseProducts, ...newPurchaseProducts];

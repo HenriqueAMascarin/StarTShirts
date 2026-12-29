@@ -34,7 +34,7 @@ function PurchasesContent() {
     <>
       {hasSomePurchased ? (
         purchasesArray?.map((product, indexItem) => {
-          return <PurchasesCard {...product} index={indexItem} />;
+          return <PurchasesCard {...product} index={indexItem} key={indexItem} />;
         })
       ) : purchasesArray != null ? (
         <ListIsEmptyMessages

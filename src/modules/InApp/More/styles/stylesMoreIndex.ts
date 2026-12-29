@@ -8,7 +8,6 @@ export const stylesMoreIndex = StyleSheet.create({
     justifyContent: 'flex-start',
     alignItems: 'center',
     gap: 15,
-    marginBottom: 10,
   },
   firstName: {
     fontFamily: 'InterSemiBold',

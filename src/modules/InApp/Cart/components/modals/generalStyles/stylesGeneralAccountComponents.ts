@@ -8,6 +8,7 @@ export const stylesGeneralCartModals = StyleSheet.create({
     paddingTop: 30,
     paddingBottom: 40,
     paddingHorizontal: 25,
+    minHeight: 320,
     gap: 20,
   },
   textContainer: {
@@ -17,8 +18,10 @@ export const stylesGeneralCartModals = StyleSheet.create({
   },
   title: {
     fontFamily: 'InterBold',
+    textAlign: 'center',
   },
   description: {
     fontFamily: 'InterMedium',
+    textAlign: 'center',
   },
 });

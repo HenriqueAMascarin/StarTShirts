@@ -20,9 +20,6 @@ export const stylesAccountIndex = StyleSheet.create({
     justifyContent: 'flex-start',
     alignItems: 'flex-start',
   },
-  containerSecurity: {
-    marginBottom: 70,
-  },
   titleSection: {
     marginBottom: 2,
   },

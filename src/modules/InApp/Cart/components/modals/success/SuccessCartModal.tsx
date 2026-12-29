@@ -29,7 +29,9 @@ export function SuccessCartModal({ statesSimpleModal }: SuccessCartModalType) {
             All items will be delivered
           </TextTitleH4>
 
-          <TextDefault style={stylesGeneralCartModals.description}>Thanks for your choice!</TextDefault>
+          <TextDefault style={stylesGeneralCartModals.description}>
+            Thanks for your choice!
+          </TextDefault>
         </View>
       </View>
     </SimpleModal>

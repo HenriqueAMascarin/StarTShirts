@@ -24,10 +24,12 @@ export function ErrorCartModal({ statesSimpleModal }: ErrorCartModalType) {
       <View style={stylesGeneralCartModals.container}>
         <ErrorIcon width={150} height={150} color={appColors.red} />
 
-        <View>
-          <TextTitleH4>Could not manage the purchases</TextTitleH4>
+        <View style={stylesGeneralCartModals.textContainer}>
+          <TextTitleH4 style={stylesGeneralCartModals.title}>
+            Error to manage purchases
+          </TextTitleH4>
 
-          <TextDefault>Contact the support</TextDefault>
+          <TextDefault style={stylesGeneralCartModals.description}>Contact the support</TextDefault>
         </View>
       </View>
     </SimpleModal>

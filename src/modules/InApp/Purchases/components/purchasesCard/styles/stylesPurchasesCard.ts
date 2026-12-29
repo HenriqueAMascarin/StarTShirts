@@ -10,12 +10,22 @@ export const stylesPurchasesCard = StyleSheet.create({
   container: {
     backgroundColor: appColors.white,
     display: 'flex',
-    justifyContent: 'center',
+    justifyContent: 'flex-start',
     alignItems: 'flex-start',
     gap: 15,
     flexDirection: 'row',
     width: '100%',
     paddingVertical: 18,
+  },
+  containerWrap: {
+    display: 'flex',
+    flexDirection: 'row',
+    columnGap: 3,
+    flexWrap: 'wrap',
+  },
+  containerInfo: {
+    flex: 1,
+    flexWrap: 'wrap',
   },
   imageContainerRounded: {
     borderRadius: 4,
@@ -33,11 +43,12 @@ export const stylesPurchasesCard = StyleSheet.create({
     width: 85,
     height: 95,
   },
-  realPriceContainer: {
-    marginLeft: 'auto',
-  },
   addCartBtn: {
     height: 30,
+  },
+  title: {
+    fontFamily: 'InterSemiBold',
+    fontSize: 16,
   },
   normalText: {
     fontFamily: 'InterMedium',
@@ -50,6 +61,7 @@ export const stylesPurchasesCard = StyleSheet.create({
   },
   priceText: {
     fontFamily: 'InterSemiBold',
+    marginLeft: 'auto',
     fontSize: 16,
   },
   infoBtnsContainer: {
@@ -74,5 +86,8 @@ export const stylesPurchasesCard = StyleSheet.create({
     borderRadius: '100%',
     outlineColor: appColors.black,
     outlineWidth: 0.9,
+  },
+  realPriceContainer: {
+    marginLeft: 'auto',
   },
 });

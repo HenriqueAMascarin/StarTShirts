@@ -86,31 +86,30 @@ export default function CartProductCard({
         </View>
       </TouchableHighlight>
 
-      <View>
-        <TextDefault style={stylesCartProductCard.normalText}>{title}</TextDefault>
+      <View style={stylesCartProductCard.containerInfo}>
+        <TextDefault style={stylesCartProductCard.title}>{title}</TextDefault>
 
-        <TextDefault style={stylesCartProductCard.normalText}>
-          Color:
+        <View style={stylesCartProductCard.containerWrap}>
+          <TextDefault style={stylesCartProductCard.normalText}>Color:</TextDefault>
+
           <TextDefault style={stylesCartProductCard.infoText}>
-            {` ${firstLetterToUppercase(productWithColor?.color)}`}
+            {firstLetterToUppercase(productWithColor?.color)}
           </TextDefault>
-        </TextDefault>
+        </View>
 
-        <TextDefault style={stylesCartProductCard.normalText}>
-          Size:
-          <TextDefault
-            style={stylesCartProductCard.infoText}
-          >{` ${size?.toUpperCase()}`}</TextDefault>
-        </TextDefault>
+        <View style={stylesCartProductCard.containerWrap}>
+          <TextDefault style={stylesCartProductCard.normalText}>Size:</TextDefault>
+
+          <TextDefault style={stylesCartProductCard.infoText}>{size?.toUpperCase()}</TextDefault>
+        </View>
 
         <QuantityChanger quantity={quantity} changeQuantityFn={changeQuantityFn} />
 
-        <TextDefault style={stylesCartProductCard.normalText}>
-          Quantity:
-          <TextDefault
-            style={stylesCartProductCard.infoText}
-          >{` ${realQuantityPrice}`}</TextDefault>
-        </TextDefault>
+        <View style={stylesCartProductCard.containerWrap}>
+          <TextDefault style={stylesCartProductCard.normalText}>Quantity:</TextDefault>
+
+          <TextDefault style={stylesCartProductCard.infoText}>{realQuantityPrice}</TextDefault>
+        </View>
       </View>
 
       <View style={stylesCartProductCard.realPriceContainer}>

@@ -10,12 +10,21 @@ export const stylesCartProductCard = StyleSheet.create({
   container: {
     backgroundColor: appColors.white,
     display: 'flex',
-    justifyContent: 'center',
+    justifyContent: 'flex-start',
     alignItems: 'flex-start',
     gap: 15,
     flexDirection: 'row',
     width: '100%',
     paddingVertical: 18,
+  },
+  containerWrap: {
+    display: 'flex',
+    flexDirection: 'row',
+    columnGap: 3,
+    flexWrap: 'wrap',
+  },
+  containerInfo: {
+    flex: 1,
   },
   imageContainerRounded: {
     borderRadius: 4,
@@ -38,6 +47,10 @@ export const stylesCartProductCard = StyleSheet.create({
   },
   addCartBtn: {
     height: 30,
+  },
+  title: {
+    fontFamily: 'InterSemiBold',
+    fontSize: 16,
   },
   normalText: {
     fontFamily: 'InterMedium',
